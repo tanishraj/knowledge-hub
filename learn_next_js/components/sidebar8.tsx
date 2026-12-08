@@ -151,13 +151,13 @@ const sidebarData: SidebarData = {
       defaultOpen: true,
       items: [
         {
-          label: "Dashboard",
+          label: "Introduction",
           icon: LayoutDashboard,
-          href: "#",
+          href: "/next-architecture",
           isActive: true,
         },
-        { label: "Tasks", icon: ClipboardList, href: "#" },
-        { label: "Roadmap", icon: BarChart3, href: "#" },
+        { label: "Architecture", icon: ClipboardList, href: "#" },
+        { label: "Concepts", icon: BarChart3, href: "#" },
       ],
     },
     {
