@@ -6,7 +6,7 @@ export default function NextArchitecturePage() {
   return (
     <div className="flex flex-1 flex-col gap-8">
       {md.introduction}
-      {md.theorysssss}
+      {md.theory}
     </div>
   );
 }

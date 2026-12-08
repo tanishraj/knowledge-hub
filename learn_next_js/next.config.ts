@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
-import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  pageExtensions: ["ts", "tsx", "md", "mdx"],
   /* config options here */
   experimental: {
     agentFeedback: true,
@@ -34,8 +32,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-const withMDX = createMDX({
-  extension: /\.(md|mdx)$/, // also compile plain .md files
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;

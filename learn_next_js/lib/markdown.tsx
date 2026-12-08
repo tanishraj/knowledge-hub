@@ -87,7 +87,9 @@ export function loadMarkdown(file: string) {
       if (element) return element;
 
       const available = [...sections.keys()].join(", ");
-      console.warn(`[markdown] No section "${key}" in ${file}. Available: ${available}`);
+      console.warn(
+        `[markdown] No section "${key}" in ${file}. Available: ${available}`,
+      );
 
       // Visible hint while developing; renders nothing for visitors in production.
       if (process.env.NODE_ENV === "production") return null;
