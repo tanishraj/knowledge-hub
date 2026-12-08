@@ -153,11 +153,11 @@ const sidebarData: SidebarData = {
         {
           label: "Introduction",
           icon: LayoutDashboard,
-          href: "/next-architecture",
+          href: "/introduction",
           isActive: true,
         },
-        { label: "Architecture", icon: ClipboardList, href: "#" },
-        { label: "Concepts", icon: BarChart3, href: "#" },
+        { label: "Architecture", icon: ClipboardList, href: "/architecture" },
+        { label: "Concepts", icon: BarChart3, href: "/concepts" },
       ],
     },
     {
@@ -219,21 +219,9 @@ const sidebarData: SidebarData = {
   workspaces: [
     {
       id: "1",
-      name: "Shadcnblocks",
+      name: "Next.js 16.5",
       logo: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
-      plan: "Enterprise",
-    },
-    {
-      id: "2",
-      name: "Shadcn Templates",
-      logo: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
-      plan: "Startup",
-    },
-    {
-      id: "3",
-      name: "Shadcn Components",
-      logo: "https://cdn.shadcnblocks.com/shadcnblocks/block/logos/shadcnblocks-logo.svg",
-      plan: "Free",
+      plan: "Documentation",
     },
   ],
   activeWorkspace: "1",

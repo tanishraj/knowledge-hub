@@ -62,27 +62,38 @@ const IGNORED_KEYS = new Set(["then", "toJSON", "$$typeof", "constructor"]);
  * it logs a warning and shows a "Could not load" note in development, and
  * renders nothing in production.
  *
- * Call it at module scope so the file is read once; with cacheComponents the
- * sync read happens during prerender and the HTML is part of the static shell.
+ * Call it at module scope. The .md file is not a module, so the dev server
+ * doesn't watch it: in development it is re-read on every render (refresh the
+ * browser to see edits); in production it is read once. Sync reads are fine
+ * with cacheComponents: they run during prerender and land in the static shell.
  */
 export function loadMarkdown(file: string) {
-  const source = fs.readFileSync(path.join(process.cwd(), file), "utf-8");
-  const sections = splitSections(source);
+  const isDev = process.env.NODE_ENV !== "production";
+  let cached: ReturnType<typeof parse> | undefined;
 
-  const elements = new Map<string, ReactElement>();
-  for (const [id, content] of sections) {
-    elements.set(
-      normalizeKey(id),
-      <div key={id} className="prose dark:prose-invert max-w-none">
-        <Markdown remarkPlugins={[remarkGfm]}>{content}</Markdown>
-      </div>,
-    );
+  function parse() {
+    const source = fs.readFileSync(path.join(process.cwd(), file), "utf-8");
+    const sections = splitSections(source);
+
+    const elements = new Map<string, ReactElement>();
+    for (const [id, content] of sections) {
+      elements.set(
+        normalizeKey(id),
+        <div key={id} className="prose dark:prose-invert max-w-none">
+          <Markdown remarkPlugins={[remarkGfm]}>{content}</Markdown>
+        </div>,
+      );
+    }
+    return { sections, elements };
   }
+
+  const load = () => (isDev ? parse() : (cached ??= parse()));
 
   return new Proxy({} as Record<string, ReactElement | null>, {
     get(_, key) {
       if (typeof key !== "string" || IGNORED_KEYS.has(key)) return undefined;
 
+      const { sections, elements } = load();
       const element = elements.get(normalizeKey(key));
       if (element) return element;
 
@@ -92,7 +103,7 @@ export function loadMarkdown(file: string) {
       );
 
       // Visible hint while developing; renders nothing for visitors in production.
-      if (process.env.NODE_ENV === "production") return null;
+      if (!isDev) return null;
       return (
         <p className="rounded-md border border-dashed p-3 text-sm text-muted-foreground">
           Could not load section <code>{key}</code>. Available: {available}

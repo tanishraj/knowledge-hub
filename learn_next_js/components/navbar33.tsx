@@ -44,7 +44,7 @@ const Navbar33 = ({
     href: "/",
   },
   items = [
-    { label: "Learn", href: "/next-architecture" },
+    { label: "Learn", href: "/introduction" },
     { label: "Pricing", href: "/pricing" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
