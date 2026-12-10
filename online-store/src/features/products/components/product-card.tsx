@@ -22,7 +22,7 @@ export default function ProductCard(product: Product) {
           },
         }}
         aria-label={`View ${product.name}`}
-        className="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="absolute inset-0 z-1 focus-visible:outline-2 focus-visible:outline-offset-2"
       />
       <div className="flex flex-col gap-5">
         <div className="relative bg-white">
@@ -33,7 +33,7 @@ export default function ProductCard(product: Product) {
             alt={product.name}
             className="h-100 w-75 object-contain"
           />
-          <div className="absolute -bottom-4 right-1 z-20">
+          <div className="absolute -bottom-4 right-1 z-2">
             <AddToCartButton product={product} />
           </div>
         </div>
