@@ -4,7 +4,7 @@ import Portal from "./portal";
 function DrawerRoot({ children }: PropsWithChildren) {
   return (
     <Portal>
-      <div className="flex flex-col min-h-screen fixed h-full right-0 top-0 bottom-0 w-100 z-5">
+      <div className="flex flex-col min-h-screen fixed h-full right-0 top-0 bottom-0 w-100 z-1">
         {children}
       </div>
     </Portal>
