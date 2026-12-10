@@ -1,17 +1,17 @@
 "use client";
 
-import { addItem, removeItem } from "@/features/cart/store/cartSlice";
+import {
+  addItem,
+  cartItemQuantity,
+  removeItem,
+} from "@/features/cart/store/cartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { Product } from "@/features/products/types/product";
 
 export default function AddToCartButton({ product }: { product: Product }) {
   const dispatch = useAppDispatch();
-
-  const quantity = useAppSelector(
-    (state) =>
-      state.cart.items.find(
-        (item) => String(item.product.id) === String(product.id),
-      )?.quantity ?? 0,
+  const quantity = useAppSelector((state) =>
+    cartItemQuantity(state, product.id),
   );
 
   const buttonClass =

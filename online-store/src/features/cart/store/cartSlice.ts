@@ -47,7 +47,15 @@ const cartSlice = createSlice({
       }
     },
   },
+  selectors: {
+    cartItemQuantity: (state, productId: Product["id"]) => {
+      return (
+        state.items.find((item) => item.product.id === productId)?.quantity ?? 0
+      );
+    },
+  },
 });
 
 export const { addItem, removeItem } = cartSlice.actions;
+export const { cartItemQuantity } = cartSlice.selectors;
 export default cartSlice.reducer;

@@ -33,7 +33,7 @@ export default function ProductCard(product: Product) {
             alt={product.name}
             className="h-100 w-75 object-contain"
           />
-          <div className="absolute -bottom-4 right-1">
+          <div className="absolute -bottom-4 right-1 z-20">
             <AddToCartButton product={product} />
           </div>
         </div>
