@@ -10,6 +10,8 @@
 
 "use client";
 
+import { Button } from "@tanishraj/ui-kit";
+
 interface ErrorProps {
   error: Error;
   reset: () => void;
@@ -21,9 +23,9 @@ export default function Error({ error, reset }: ErrorProps) {
     <div>
       <h2>Something went wrong!</h2>
       <p>{error.message}</p>
-      <button className="border" onClick={reset}>
+      <Button appearance="outline" onClick={reset}>
         Try again
-      </button>
+      </Button>
     </div>
   );
 }

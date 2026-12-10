@@ -1,27 +1,38 @@
 "use client";
 
+import { useState } from "react";
+import { Badge, Button } from "@tanishraj/ui-kit";
 import { useAppSelector } from "@/store/hooks";
+import { totalCartQuantitySelector } from "../store/cartSlice";
 import CartDrawer from "./cart-drawer";
 
 export default function CartStatus() {
-  const totalQuantity = useAppSelector((state) =>
-    state.cart.items.reduce((total, item) => total + item.quantity, 0),
-  );
+  const [isOpen, setIsOpen] = useState(false);
+  const totalQuantity = useAppSelector(totalCartQuantitySelector);
+  const closeCart = () => setIsOpen(false);
 
   return (
-    <div
-      className="flex items-center gap-2"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      <span aria-hidden="true">🛒</span>
-      <span className="sr-only">Cart items:</span>
-      <span className="rounded-full bg-gray-800 px-2 text-sm text-white">
-        {totalQuantity}
+    <>
+      <Button
+        variant="default"
+        appearance="ghost"
+        aria-label={`Open cart, ${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-controls="cart-drawer"
+        onClick={() => setIsOpen(true)}
+      >
+        <span className="flex items-center gap-2">
+          <span>Cart</span>
+          <Badge variant="default" size="sm">
+            {totalQuantity}
+          </Badge>
+        </span>
+      </Button>
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {totalQuantity} {totalQuantity === 1 ? "item" : "items"} in your cart
       </span>
-
-      <CartDrawer />
-    </div>
+      <CartDrawer open={isOpen} onClose={closeCart} />
+    </>
   );
 }

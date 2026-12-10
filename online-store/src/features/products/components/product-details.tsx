@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { Button } from "@tanishraj/ui-kit";
 import { CURRENCY_SYMBOL, centsToDollar } from "@/lib/money";
 import type { Product, ProductVariant } from "@/features/products/types/product";
 import AddToCartButton from "@/features/cart/components/add-to-cart-button";
@@ -60,19 +61,21 @@ export default function ProductDetails({ product }: { product: Product }) {
           <legend className="mb-3 text-gray-600">Size</legend>
           <div className="flex flex-wrap gap-3">
             {sizes.map((variant) => (
-              <button
+              <Button
                 key={variant.id}
                 type="button"
                 aria-pressed={selectedVariant?.id === variant.id}
                 disabled={variant.stock === 0}
                 onClick={() => selectVariant(variant)}
-                className={`min-h-14 min-w-16 rounded-xl border px-5 py-3 focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:text-gray-400 ${selectedVariant?.id === variant.id ? "border-gray-950 bg-gray-50" : "border-gray-300 hover:border-gray-950"} ${variant.stock === 0 ? "line-through" : ""}`}
+                variant="default"
+                size="lg"
+                appearance={selectedVariant?.id === variant.id ? "filled" : "outline"}
               >
                 {variant.size}
                 {variant.stock === 0 ?
                   <span className="sr-only"> — out of stock</span>
                 : null}
-              </button>
+              </Button>
             ))}
           </div>
         </fieldset>

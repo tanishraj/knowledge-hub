@@ -53,9 +53,22 @@ const cartSlice = createSlice({
         state.items.find((item) => item.product.id === productId)?.quantity ?? 0
       );
     },
+    totalCartQuantitySelector: (state) => {
+      return state.items.reduce((total, item) => total + item.quantity, 0);
+    },
+    totalCartAmountSelector: (state) => {
+      return state.items.reduce(
+        (total, { product, quantity }) => total + product.price * quantity,
+        0,
+      );
+    },
   },
 });
 
 export const { addItem, removeItem } = cartSlice.actions;
-export const { cartItemQuantity } = cartSlice.selectors;
+export const {
+  cartItemQuantity,
+  totalCartQuantitySelector,
+  totalCartAmountSelector,
+} = cartSlice.selectors;
 export default cartSlice.reducer;
