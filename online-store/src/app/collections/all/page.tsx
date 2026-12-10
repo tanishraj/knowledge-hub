@@ -10,7 +10,7 @@ export default async function AllCollectionsPage() {
         {products.length <= 0 ?
           <div>No data available</div>
         : products.map((product) => (
-            <ProductCard key={product.id} {...product} />
+            <ProductCard key={product.id} product={product} />
           ))
         }
       </div>

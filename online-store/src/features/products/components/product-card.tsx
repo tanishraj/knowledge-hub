@@ -6,13 +6,21 @@ import AddToCartButton from "@/features/cart/components/add-to-cart-button";
 
 const fallbackImageURL = "https://wisepim.com/integrations/shopify-square.webp";
 
-export default function ProductCard(product: Product) {
+export default function ProductCard({
+  product,
+  ...restProps
+}: {
+  product: Product;
+}) {
   const defaultVariant =
     product.variants.find((variant) => variant.stock > 0) ??
     product.variants[0];
 
   return (
-    <article className="relative isolate flex flex-col gap-5 bg-gray-100 p-4">
+    <article
+      className="relative isolate flex flex-col gap-5 bg-gray-100 p-4"
+      {...restProps}
+    >
       <Link
         href={{
           pathname: `/products/${product.slug}`,

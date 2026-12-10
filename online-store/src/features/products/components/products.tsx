@@ -9,7 +9,9 @@ export default async function ProductsList() {
     <div className="flex flex-wrap gap-5">
       {products.length <= 0 ?
         <div>No data available</div>
-      : products.map((product) => <ProductCard key={product.id} {...product} />)
+      : products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))
       }
     </div>
   );

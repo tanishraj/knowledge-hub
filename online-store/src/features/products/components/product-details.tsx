@@ -3,7 +3,10 @@
 import { useSearchParams } from "next/navigation";
 import { Button } from "@tanishraj/ui-kit";
 import { CURRENCY_SYMBOL, centsToDollar } from "@/lib/money";
-import type { Product, ProductVariant } from "@/features/products/types/product";
+import type {
+  Product,
+  ProductVariant,
+} from "@/features/products/types/product";
 import AddToCartButton from "@/features/cart/components/add-to-cart-button";
 
 export default function ProductDetails({ product }: { product: Product }) {
@@ -33,7 +36,7 @@ export default function ProductDetails({ product }: { product: Product }) {
   return (
     <section className="flex flex-col gap-5" aria-labelledby="product-name">
       <h1 id="product-name" className="text-4xl font-medium leading-tight">
-        {product.name}aaaa
+        {product.name}
       </h1>
       <div className="flex flex-wrap items-baseline gap-4">
         <p className="text-3xl tabular-nums">
@@ -67,9 +70,11 @@ export default function ProductDetails({ product }: { product: Product }) {
                 aria-pressed={selectedVariant?.id === variant.id}
                 disabled={variant.stock === 0}
                 onClick={() => selectVariant(variant)}
-                variant="default"
+                variant="info"
                 size="lg"
-                appearance={selectedVariant?.id === variant.id ? "filled" : "outline"}
+                appearance={
+                  selectedVariant?.id === variant.id ? "filled" : "outline"
+                }
               >
                 {variant.size}
                 {variant.stock === 0 ?
