@@ -9,6 +9,7 @@ import {
   totalCartQuantitySelector,
 } from "../store/cartSlice";
 import AddToCartButton from "./add-to-cart-button";
+import { redirect } from "next/navigation";
 
 type CartDrawerProps = {
   open: boolean;
@@ -59,8 +60,8 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
                 variant="primary"
                 appearance="filled"
                 fullWidth
-                disabled
                 title="Checkout is not available yet"
+                onClick={() => redirect("/checkout")}
               >
                 Checkout ({totalQuantity}) · {CURRENCY_SYMBOL.USD}
                 {centsToDollar(totalAmount)}
