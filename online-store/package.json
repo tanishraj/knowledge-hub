@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
-    "@tanishraj/ui-kit": "^2.7.0",
+    "@tanishraj/ui-kit": "^2.8.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

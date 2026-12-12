@@ -1,5 +1,9 @@
-import Spinner from "@/components/ui/spinner";
+import { Spinner } from "@tanishraj/ui-kit";
 
 export default function Loading() {
-  return <Spinner />;
+  return (
+    <div className="flex flex-1 items-center justify-center">
+      <Spinner />
+    </div>
+  );
 }

@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProductDetails from "@/features/products/components/product-details";
 import { getProductBySlug } from "@/features/products/services/product.service";
-import Spinner from "@/components/ui/spinner";
 import RelatedProducts from "@/features/products/components/related-products";
 
 type ProductDetailsPageProps = { params: Promise<{ slug: string }> };
@@ -13,7 +12,7 @@ export default function ProductDetailsPage({
 }: ProductDetailsPageProps) {
   return (
     <main className="flex flex-1 border-b border-gray-200">
-      <Suspense fallback={<Spinner />}>
+      <Suspense>
         <ProductDetailsContent params={params} />
       </Suspense>
     </main>
