@@ -18,6 +18,21 @@ const sections: FeatureSection[] = [
     ],
   },
   {
+    title: "Routing conventions and layouts",
+    links: [
+      { label: "Route groups, private folders, and slots", href: "/routing-conventions" },
+      { label: "Login layout with featured content", href: "/routing-conventions/login-page" },
+    ],
+  },
+  {
+    title: "Intercepting routes",
+    links: [
+      { label: "Interception conventions", href: "/intercepting-routes" },
+      { label: "Gallery: open a photo in a modal", href: "/gallery" },
+      { label: "Standalone photo page", href: "/gallery/photo/1" },
+    ],
+  },
+  {
     title: "Route segments",
     links: [
       { label: "Dynamic segment: posts", href: "/dynamic-segment/posts" },
