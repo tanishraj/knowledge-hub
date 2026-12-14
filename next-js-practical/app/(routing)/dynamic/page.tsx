@@ -23,7 +23,11 @@ export default async function DynamicRoute() {
         <h2 className="text-lg font-bold">Users List</h2>
         <ul>
           {users.map((user: User) => (
-            <Link key={user.id} href={`/dynamic/${user.id}`}>
+            <Link
+              className="underline text-blue-500"
+              key={user.id}
+              href={`/dynamic/${user.id}`}
+            >
               <li>{user.name}</li>
             </Link>
           ))}
