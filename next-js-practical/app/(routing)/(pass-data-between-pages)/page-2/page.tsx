@@ -14,8 +14,10 @@ interface IPage2Props {
 export default async function Page2({ searchParams }: IPage2Props) {
   const params = await searchParams;
   return (
-    <div>
-      <h1>Page-2 (Profile Page) - SERVER COMPONENT</h1>
+    <div className="flex flex-col gap-4 container mx-auto">
+      <h1 className="text-2xl font-bold">
+        Page-2 (Profile Page) - SERVER COMPONENT
+      </h1>
 
       <div>
         <p>Name: {params.name}</p>

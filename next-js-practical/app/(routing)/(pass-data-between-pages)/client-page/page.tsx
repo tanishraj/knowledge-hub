@@ -8,8 +8,10 @@ export default function Page2() {
   const role = searchParams.get("role");
 
   return (
-    <div>
-      <h1>Page-2 (Profile Page) CLIENT COMPONENT</h1>
+    <div className="flex flex-col gap-4 container mx-auto">
+      <h1 className="text-2xl font-bold">
+        Page-2 (Profile Page) CLIENT COMPONENT
+      </h1>
 
       <div>
         <p>Name: {name}</p>

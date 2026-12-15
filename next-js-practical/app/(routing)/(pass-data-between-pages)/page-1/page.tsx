@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Page1() {
   return (
-    <div>
-      <h1>Page-1</h1>
+    <div className="flex flex-col gap-4 container mx-auto">
+      <h1 className="text-2xl font-bold">Page-1</h1>
 
       <div className="flex flex-col gap-4">
         <Link

@@ -2,8 +2,8 @@
 
 export default function StaticRoute() {
   return (
-    <div>
-      <h1>Static Route Page</h1>
+    <div className="flex flex-col gap-4 container mx-auto">
+      <h1 className="text-2xl font-bold">Static Route Page</h1>
     </div>
   );
 }
