@@ -87,6 +87,13 @@ const sections: FeatureSection[] = [
     ],
   },
   {
+    title: "Debouncing and throttling",
+    links: [
+      { label: "Debounced API search", href: "/debouncing" },
+      { label: "Throttled scroll progress", href: "/throttling" },
+    ],
+  },
+  {
     title: "API route handlers",
     api: true,
     links: [
