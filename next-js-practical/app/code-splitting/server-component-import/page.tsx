@@ -15,9 +15,8 @@ async function SelectedReport({ searchParams }: ReportPageProps) {
   }
 
   if (report === "inventory") {
-    const { default: InventoryReport } = await import(
-      "./_components/inventory-report"
-    );
+    const { default: InventoryReport } =
+      await import("./_components/inventory-report");
     return <InventoryReport />;
   }
 
@@ -31,9 +30,9 @@ export default function ServerComponentImportPage({
     <main className="container mx-auto flex flex-col gap-4">
       <h1 className="text-2xl font-bold">Server Component dynamic imports</h1>
       <p>
-        Select a report. Next.js imports and renders it on the server, then sends
-        its output to the browser. The component&apos;s JavaScript stays on the
-        server.
+        Select a report. Next.js imports and renders it on the server, then
+        sends its output to the browser. The component&apos;s JavaScript stays
+        on the server.
       </p>
 
       <nav aria-label="Report selection" className="flex gap-4">

@@ -36,6 +36,15 @@ export default function CodeSplittingPage() {
             Server dynamic import: select a report to render on the server
           </Link>
         </li>
+        <li>
+          <Link
+            className="text-blue-500 underline"
+            href="/code-splitting/next-dynamic"
+            prefetch={false}
+          >
+            next/dynamic: load an invoice preview component on click
+          </Link>
+        </li>
       </ul>
     </main>
   );
