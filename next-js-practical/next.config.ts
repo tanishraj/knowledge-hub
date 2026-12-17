@@ -31,6 +31,19 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
+  async headers() {
+    return [
+      {
+        source: "/x-frame-options/same-origin",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
+      {
+        source: "/x-frame-options/deny",
+        headers: [{ key: "X-Frame-Options", value: "DENY" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
