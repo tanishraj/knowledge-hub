@@ -1,4 +1,6 @@
 import CacheExample from "./_components/cache-example";
+import HeaderOptionsTable from "../../_components/header-options-table";
+import { cacheRequestOptions, cacheResponseOptions } from "../../_lib/header-options";
 
 export default function CacheControlExample() {
   return (
@@ -11,7 +13,7 @@ export default function CacheControlExample() {
         </p>
       </header>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <CacheExample
           title="Cache for 15 seconds"
           src="/cache-control/responses/cached"
@@ -25,6 +27,26 @@ export default function CacheControlExample() {
           description="Every click sends a request to the server and returns a new timestamp and response ID."
         />
       </div>
+
+      <HeaderOptionsTable
+        title="Response header options"
+        rows={cacheResponseOptions}
+        sourceUrl="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+      />
+      <p>
+        N is a non-negative number of seconds. Combine compatible directives with
+        commas. Omitting Cache-Control does not guarantee that caching is disabled.
+        Cache extensions and support can vary by browser or CDN.
+      </p>
+      <details className="space-y-3">
+        <summary className="cursor-pointer font-bold">Request header options</summary>
+        <HeaderOptionsTable
+          title="Cache-Control on requests"
+          columns={["Option", "Behaviour"]}
+          rows={cacheRequestOptions}
+          sourceUrl="https://httpwg.org/specs/rfc9111.html#cache-request-directive"
+        />
+      </details>
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold">Verify in DevTools</h2>

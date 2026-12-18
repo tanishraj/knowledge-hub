@@ -1,3 +1,6 @@
+import HeaderOptionsTable from "../../_components/header-options-table";
+import { frameOptions } from "../../_lib/header-options";
+
 export default function XFrameOptionsExample() {
   return (
     <main className="container mx-auto space-y-6 px-4 py-6">
@@ -42,6 +45,11 @@ export default function XFrameOptionsExample() {
           </a>
         </section>
       </div>
+
+      <HeaderOptionsTable
+        rows={frameOptions}
+        sourceUrl="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+      />
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold">Verify in DevTools</h2>

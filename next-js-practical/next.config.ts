@@ -34,6 +34,12 @@ const nextConfig: NextConfig = {
 
   async headers() {
     return [
+      ...["no-referrer", "origin", "strict-origin-when-cross-origin"].map(
+        (policy) => ({
+          source: `/referrer-policy/${policy}`,
+          headers: [{ key: "Referrer-Policy", value: policy }],
+        }),
+      ),
       {
         source: "/permissions-policy/allowed",
         headers: [

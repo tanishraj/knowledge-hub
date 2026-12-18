@@ -1,4 +1,6 @@
 import CorsExample from "./_components/cors-example";
+import HeaderOptionsTable from "../../_components/header-options-table";
+import { corsOptions } from "../../_lib/header-options";
 
 export default function AccessControlAllowOriginExample() {
   return (
@@ -20,6 +22,16 @@ export default function AccessControlAllowOriginExample() {
         <CorsExample allowOrigin={false} />
         <CorsExample allowOrigin />
       </div>
+
+      <HeaderOptionsTable
+        rows={corsOptions}
+        sourceUrl="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin"
+      />
+      <p>
+        Send one origin or *: comma-separated origin lists and wildcard subdomains
+        are not supported here. When selecting an origin from a server allowlist,
+        validate it and include Vary: Origin if the response varies by origin.
+      </p>
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold">What happens?</h2>

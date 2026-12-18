@@ -1,4 +1,6 @@
 import ScriptExample from "./_components/script-example";
+import HeaderOptionsTable from "../../_components/header-options-table";
+import { contentTypeOptions } from "../../_lib/header-options";
 
 export default function ContentTypeOptionsExample() {
   return (
@@ -24,6 +26,11 @@ export default function ContentTypeOptionsExample() {
           nosniff
         />
       </div>
+
+      <HeaderOptionsTable
+        rows={contentTypeOptions}
+        sourceUrl="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+      />
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold">What happens?</h2>

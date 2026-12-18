@@ -1,3 +1,7 @@
+import HeaderOptionsTable from "../../_components/header-options-table";
+import { permissionsOptions } from "../../_lib/header-options";
+import { permissionsDirectives } from "../../_lib/permissions-directives";
+
 const examples = [
   {
     title: "Video call page: allowed by policy",
@@ -48,6 +52,28 @@ export default function PermissionsPolicyExample() {
           </section>
         ))}
       </div>
+
+      <HeaderOptionsTable
+        title="Allowlist and reporting options"
+        rows={permissionsOptions}
+        sourceUrl="https://www.w3.org/TR/permissions-policy/#structured-header-serialization"
+      />
+      <details className="space-y-3">
+        <summary className="cursor-pointer font-bold">
+          Feature directive reference ({permissionsDirectives.length} directives)
+        </summary>
+        <p>
+          These are the directives listed in the linked reference, including
+          experimental and browser-specific features. Support and default
+          allowlists differ by feature; unsupported directives do not enable an API.
+        </p>
+        <HeaderOptionsTable
+          title="Permissions-Policy directives"
+          columns={["Directive", "Controls"]}
+          rows={permissionsDirectives}
+          sourceUrl="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy#directives"
+        />
+      </details>
 
       <section className="space-y-2">
         <h2 className="text-xl font-bold">Verify in DevTools</h2>
