@@ -44,8 +44,8 @@ export default function ContentTypeOptionsExample() {
         <ol className="list-decimal space-y-2 pl-6">
           <li>Open Network and reload the page.</li>
           <li>
-            Filter by nosniff and compare Content-Type and X-Content-Type-Options
-            in the two script responses.
+            Filter by nosniff and compare Content-Type and
+            X-Content-Type-Options in the two script responses.
           </li>
           <li>
             Open Console. Expect one successful script message and an error

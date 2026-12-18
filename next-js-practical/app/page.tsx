@@ -8,10 +8,11 @@ type FeatureSection = {
 
 const sections: FeatureSection[] = [
   {
-    title: "Security headers",
+    title: "HTTP headers",
     links: [
       { label: "X-Frame-Options: allowed and blocked iframes", href: "/x-frame-options" },
       { label: "X-Content-Type-Options: nosniff script demo", href: "/x-content-type-options" },
+      { label: "Cache-Control: cached and uncached responses", href: "/cache-control" },
     ],
   },
   {
