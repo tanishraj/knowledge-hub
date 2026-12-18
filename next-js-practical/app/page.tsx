@@ -14,6 +14,7 @@ const sections: FeatureSection[] = [
       { label: "X-Content-Type-Options: nosniff script demo", href: "/x-content-type-options" },
       { label: "Cache-Control: cached and uncached responses", href: "/cache-control" },
       { label: "Access-Control-Allow-Origin: allowed and blocked API reads", href: "/access-control-allow-origin" },
+      { label: "Permissions-Policy: camera and microphone controls", href: "/permissions-policy" },
     ],
   },
   {

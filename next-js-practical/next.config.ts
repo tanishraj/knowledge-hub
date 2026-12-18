@@ -35,6 +35,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/permissions-policy/allowed",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(self)",
+          },
+        ],
+      },
+      {
+        source: "/permissions-policy/blocked",
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=()",
+          },
+        ],
+      },
+      {
         source: "/x-frame-options/same-origin",
         headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
       },
