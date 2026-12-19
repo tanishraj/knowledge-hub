@@ -32,6 +32,34 @@ const nextConfig: NextConfig = {
     },
   },
 
+  async rewrites() {
+    return [
+      {
+        source: "/rewrites/contact-us",
+        destination: "/rewrites/support",
+      },
+      {
+        source: "/rewrites/api/products",
+        destination: "/rewrites/internal-api/products",
+      },
+    ];
+  },
+
+  async redirects() {
+    return [
+      {
+        source: "/redirects/old-about",
+        destination: "/redirects/about",
+        permanent: true,
+      },
+      {
+        source: "/redirects/promo",
+        destination: "/redirects/summer-sale",
+        permanent: false,
+      },
+    ];
+  },
+
   async headers() {
     return [
       ...["no-referrer", "origin", "strict-origin-when-cross-origin"].map(

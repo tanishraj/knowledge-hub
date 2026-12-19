@@ -21,6 +21,8 @@ const sections: FeatureSection[] = [
   {
     title: "Routing",
     links: [
+      { label: "next.config redirects: permanent and temporary", href: "/redirects" },
+      { label: "next.config rewrites: page and API aliases", href: "/rewrites" },
       { label: "Static route", href: "/static" },
       { label: "Nested route", href: "/nested" },
       { label: "Nested settings", href: "/nested/settings" },
@@ -76,6 +78,7 @@ const sections: FeatureSection[] = [
   {
     title: "Rendering",
     links: [
+      { label: "Static export: what it does and how to set it up", href: "/static-export" },
       { label: "Client-side rendering (CSR)", href: "/csr" },
       { label: "Server-side rendering (SSR)", href: "/ssr" },
       { label: "Static generation (SSG)", href: "/ssg" },
