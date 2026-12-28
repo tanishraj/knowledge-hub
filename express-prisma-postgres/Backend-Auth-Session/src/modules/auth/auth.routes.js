@@ -10,5 +10,4 @@ authRoutes.post('/login', validateSchema(loginSchema), loginUser);
 authRoutes.post("/refresh", refreshAccessToken);
 authRoutes.post('/logout', logoutUser);
 
-
 export default authRoutes;

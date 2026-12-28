@@ -20,7 +20,7 @@ const jwtConfig = {
 
 const refreshTokenConfig = {
     algorithm: "HS256",
-    expiresIn: 7 * 24 * 60 * 60
+    expiresIn: 3 * 60
 }
 
 function createAccessToken(userId){

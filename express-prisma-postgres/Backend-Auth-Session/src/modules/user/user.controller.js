@@ -1,20 +1,11 @@
-import prisma from "../../config/prisma.js";
+import * as userService from "./user.service.js";
 
-async function getUsers(req, res){
-    const users = await prisma.user.findMany({
-        select:{
-            id: true,
-            name: true,
-            email: true,
-            createdAt: true,
-            updatedAt: true,
-        }
+async function getUsers(req, res) {
+    const users = await userService.getUsers();
+
+    return res.status(200).json({
+        data: { users }
     });
-    return res
-        .status(200)
-        .json({
-            data: { users}
-        });
 }
 
-export {getUsers};
+export { getUsers };
