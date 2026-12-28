@@ -1,6 +1,6 @@
-# Frontend-Auth-Session
+# Frontend-Auth-Refresh-Token
 
-Next.js 16.5 (App Router) + React 19 + Tailwind CSS 4 frontend for the `Backend-Auth-Session` Express API.
+Next.js 16.5 (App Router) + React 19 + Tailwind CSS 4 frontend for the `Backend-Auth-Refresh-Token` Express API.
 
 ## Run
 
@@ -19,7 +19,7 @@ Two httpOnly cookies, both set by the backend on login:
 | Cookie | Lifetime | Sent to | Used for |
 |---|---|---|---|
 | `accessToken` | 2 min | every `/api/*` request | proving who you are |
-| `refreshToken` | 7 days | only `/api/auth/*` | getting a new access token |
+| `refreshToken` | 3 min (development setting) | only `/api/auth/*` | getting a new access token |
 
 ```
 Browser (localhost:3001)               Next.js rewrite           Express (localhost:3000)
@@ -33,7 +33,8 @@ POST /api/auth/refresh          ──►   Cookie: refreshToken  ──►  set
      + X-CSRF-Protection: 1
 GET  /api/user  (retried)       ──►   Cookie: accessToken   ──►  200 users
 
-POST /api/auth/logout           ──►                         ──►  clears both cookies
+POST /api/auth/logout           ──►                         ──►  revokes the refresh family and clears both cookies
+     + X-CSRF-Protection: 1
 ```
 
 - All of the refresh logic lives in `src/lib/api-client.ts` — features just call `apiClient()`.

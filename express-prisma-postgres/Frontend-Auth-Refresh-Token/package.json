@@ -1,5 +1,5 @@
 {
-  "name": "frontend-auth-session",
+  "name": "frontend-auth-refresh-token",
   "version": "0.1.0",
   "private": true,
   "scripts": {
