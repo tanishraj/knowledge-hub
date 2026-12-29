@@ -1,11 +1,10 @@
 {
   "name": "backend-auth-session",
   "version": "1.0.0",
-  "description": "Starting backend copy for a server-side session authentication example; currently retains the refresh-token implementation.",
+  "description": "Express and Prisma authentication using server-side database sessions.",
   "main": "index.js",
   "scripts": {
     "start": "npx nodemon server.js",
-    "test:auth": "node test/run-auth-refresh-tests.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -22,7 +21,7 @@
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "jsonwebtoken": "^9.0.3",
+    "express-rate-limit": "^8.7.6",
     "pg": "^8.23.1",
     "zod": "^4.6.7"
   }

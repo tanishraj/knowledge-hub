@@ -1,16 +1,13 @@
-model RefreshToken {
-  id        String    @id
+model Session {
+  id        String    @id @default(uuid())
   userId    Int
   tokenHash String    @unique
-  familyId  String
   expiresAt DateTime
-  usedAt    DateTime?
   revokedAt DateTime?
-  createdAt DateTime  @default(now())
+  createAt  DateTime  @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
-  @@index([familyId])
   @@index([expiresAt])
 }

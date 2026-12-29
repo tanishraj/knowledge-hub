@@ -1,39 +1,27 @@
-import jwt from "jsonwebtoken";
-import {verifyAccessToken} from "./auth.token.js";
+import {sessionConfig, sessionCookieOptions} from "./auth.session.js";
+import * as authService from './auth.service.js';
 
-function requireAuth(req, res, next){
-    const token = req.cookies?.accessToken;
+async function requireAuth(req, res, next){
+    res.set("Cache-Control", "no-store");
     
-    if( !token || typeof token !== "string"){
-        return res.status(401).json({
-            message: 'You are unauthorized',
-        })
-    }
+    const token = req.cookies?.[sessionConfig.cookieName];
     
-    let payload;
-    try{
-        payload = verifyAccessToken(token);
-    }catch (err){
-        if(err instanceof jwt.JsonWebTokenError){
-            return res.status(401).json({
-                message: 'Invalid or expired access token'
-            })
-        }
-        
-        return next(err);
-    }
+    const {userId, sessionId, sessionExpiresAt} = await authService.authenticateSession(token);
     
-    const userId = Number(payload?.sub);
+    req.auth = {
+        userId,
+        sessionId
+    };
     
-    if(typeof payload.sub !== 'string' || !Number.isSafeInteger(userId) || userId <= 0){
-        return res.status(401).json({
-            message: "Invalid access token"
-        });
-    }
-    
-    req.auth = {userId};
+    res.cookie(sessionConfig.cookieName, token, {
+        ...sessionCookieOptions,
+        maxAge: Math.max(
+            0,
+            sessionExpiresAt.getTime() - Date.now()
+        )
+    });
     
     return next();
 }
 
-export {requireAuth}
+export { requireAuth }

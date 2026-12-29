@@ -1,13 +1,5 @@
-import {AppError} from "../../errors/app-error.js";
-import {jwtConfig} from "./auth.token.js";
 import * as authService from "./auth.service.js";
-
-const cookieOptions = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/"
-}
+import {sessionConfig, sessionCookieOptions} from "./auth.session.js";
 
 async function registerUser(req, res) {
     const user = await authService.registerUser(req.body);
@@ -18,84 +10,41 @@ async function registerUser(req, res) {
     });
 }
 
-async function loginUser(req, res){
-    const {user, accessToken, refreshToken, refreshExpiresAt} =
-        await authService.loginUser(req.body);
-
-    res.cookie("accessToken", accessToken, {
-        ...cookieOptions,
-        maxAge: jwtConfig.expiresIn * 1000,
-    })
-
-    res.cookie("refreshToken", refreshToken, {
-        ...cookieOptions,
-        path: '/api/auth',
-        maxAge: Math.max(0, refreshExpiresAt.getTime() - Date.now()),
-    })
-
+async function loginUser(req, res) {
+    res.set("Cache-Control", "no-store");
+    
+    const {
+        user,
+        sessionToken,
+        sessionExpiresAt
+    } = await authService.loginUser(req.body);
+    
+    res.cookie(sessionConfig.cookieName, sessionToken, {
+        ...sessionCookieOptions,
+        maxAge: Math.max(
+            0,
+            sessionExpiresAt.getTime() - Date.now()
+        )
+    });
+    
     return res.status(200).json({
-        message: 'User login successfully.',
+        message: "User logged in successfully.",
         user
     });
 }
 
 async function logoutUser(req, res) {
     res.set("Cache-Control", "no-store");
-
-    if (req.get("X-CSRF-Protection") !== "1") {
-        return res.status(403).json({
-            message: "Required request header is missing."
-        });
-    }
-
-    try {
-        await authService.logoutUser(req.cookies?.refreshToken);
-    } finally {
-        res.clearCookie("accessToken", cookieOptions);
-        res.clearCookie("refreshToken", {...cookieOptions, path: "/api/auth"});
-    }
-
+    
+    const token = req.cookies?.[sessionConfig.cookieName];
+    
+    await authService.logoutUser(token);
+    
+    res.clearCookie(sessionConfig.cookieName, sessionCookieOptions);
+    
     return res.status(200).json({
         message: "Logged out successfully"
     });
 }
 
-async function refreshAccessToken(req, res) {
-    res.set("Cache-Control", "no-store");
-
-    if (req.get("X-CSRF-Protection") !== "1") {
-        return res.status(403).json({
-            message: "Required request header is missing."
-        });
-    }
-
-    let result;
-
-    try {
-        result = await authService.refreshTokens(req.cookies?.refreshToken);
-    } catch (error) {
-        if (error instanceof AppError && error.code === "UNAUTHENTICATED") {
-            res.clearCookie("accessToken", cookieOptions);
-            res.clearCookie("refreshToken", {...cookieOptions, path: "/api/auth"});
-        }
-
-        throw error;
-    }
-
-    res.cookie("accessToken", result.accessToken, {
-        ...cookieOptions,
-        maxAge: jwtConfig.expiresIn * 1000
-    });
-
-    res.cookie("refreshToken", result.refreshToken, {
-        ...cookieOptions,
-        path: "/api/auth",
-        maxAge: Math.max(0, result.refreshExpiresAt.getTime() - Date.now())
-    });
-
-    return res.status(200).json({
-        message: "Tokens refreshed successfully"
-    });
-}
-
-export {registerUser, loginUser, logoutUser, refreshAccessToken}
+export {registerUser, loginUser, logoutUser}
