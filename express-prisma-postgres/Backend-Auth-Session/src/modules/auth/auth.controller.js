@@ -16,15 +16,12 @@ async function loginUser(req, res) {
     const {
         user,
         sessionToken,
-        sessionExpiresAt
+        sessionAbsoluteExpiresAt
     } = await authService.loginUser(req.body);
     
     res.cookie(sessionConfig.cookieName, sessionToken, {
         ...sessionCookieOptions,
-        maxAge: Math.max(
-            0,
-            sessionExpiresAt.getTime() - Date.now()
-        )
+        expires: sessionAbsoluteExpiresAt
     });
     
     return res.status(200).json({

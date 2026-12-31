@@ -68,6 +68,7 @@ async function loginUser({ email, password }) {
     }
     
     const sessionToken = createSessionToken();
+    const tokenHash = hashSessionToken(sessionToken);
     
     const sessionExpiresAt = new Date(
         Date.now() + Math.min(
@@ -80,10 +81,16 @@ async function loginUser({ email, password }) {
         data: {
             userId: user.id,
             tokenHash: hashSessionToken(sessionToken),
-            expiresAt: sessionExpiresAt
+            expiresAt: sessionExpiresAt,
+            tokens: {
+                create: {
+                    tokenHash
+                }
+            }
         },
         select: {
-            expiresAt: true
+            expiresAt: true,
+            createAt: true
         }
     });
 
@@ -94,7 +101,11 @@ async function loginUser({ email, password }) {
             email: user.email
         },
         sessionToken,
-        sessionExpiresAt: session.expiresAt
+        sessionExpiresAt: session.expiresAt,
+        sessionAbsoluteExpiresAt: new Date(
+            session.createAt.getTime() +
+            sessionConfig.absoluteTimeoutMs
+        )
     };
 }
 
@@ -105,16 +116,151 @@ async function logoutUser(token) {
     ) {
         return;
     }
-
+    
+    const storedToken = await prisma.sessionToken.findUnique({
+        where: {
+            tokenHash: hashSessionToken(token)
+        },
+        select: {
+            sessionId: true
+        }
+    });
+    
+    if (!storedToken) {
+        return;
+    }
+    
     await prisma.session.updateMany({
         where: {
-            tokenHash: hashSessionToken(token),
+            id: storedToken.sessionId,
             revokedAt: null
         },
         data: {
             revokedAt: new Date()
         }
     });
+}
+
+async function saveSessionTokenRotation({
+                                            session,
+                                            currentTokenHash,
+                                            replacementTokenHash
+                                        }) {
+    return prisma.$transaction(async (tx) => {
+        const rotatedAt = new Date();
+        
+        const result = await tx.session.updateMany({
+            where: {
+                id: session.id,
+                tokenHash: currentTokenHash,
+                lastRotatedAt: session.lastRotatedAt,
+                revokedAt: null,
+                expiresAt: {
+                    gt: rotatedAt
+                },
+                createAt: {
+                    gt: new Date(
+                        rotatedAt.getTime() -
+                        sessionConfig.absoluteTimeoutMs
+                    )
+                }
+            },
+            data: {
+                tokenHash: replacementTokenHash,
+                lastRotatedAt: rotatedAt
+            }
+        });
+        
+        if (result.count !== 1) {
+            return false;
+        }
+        
+        const graceStartedAt = Date.now();
+        
+        const graceExpiresAt = new Date(
+            Math.min(
+                graceStartedAt + sessionConfig.rotationGraceMs,
+                session.createAt.getTime() +
+                sessionConfig.absoluteTimeoutMs
+            )
+        );
+        
+        await tx.sessionToken.update({
+            where: {
+                tokenHash: currentTokenHash
+            },
+            data: {
+                graceExpiresAt
+            }
+        });
+        
+        await tx.sessionToken.create({
+            data: {
+                tokenHash: replacementTokenHash,
+                sessionId: session.id
+            }
+        });
+        
+        return true;
+    }, {
+        isolationLevel:
+        Prisma.TransactionIsolationLevel.ReadCommitted
+    });
+}
+
+async function authenticateGraceToken(tokenHash) {
+    const storedToken = await prisma.sessionToken.findUnique({
+        where: { tokenHash },
+        include: {
+            session: true
+        }
+    });
+    
+    const now = Date.now();
+    
+    if (
+        !storedToken ||
+        storedToken.graceExpiresAt === null ||
+        storedToken.graceExpiresAt.getTime() <= now
+    ) {
+        throw new AppError(
+            "UNAUTHENTICATED",
+            "Invalid or expired session"
+        );
+    }
+    
+    const { session } = storedToken;
+    
+    const absoluteExpiresAt =
+        session.createAt.getTime() +
+        sessionConfig.absoluteTimeoutMs;
+    
+    if (
+        session.tokenHash === tokenHash ||
+        session.revokedAt !== null ||
+        session.expiresAt.getTime() <= now ||
+        absoluteExpiresAt <= now
+    ) {
+        throw new AppError(
+            "UNAUTHENTICATED",
+            "Invalid or expired session"
+        );
+    }
+    
+    return {
+        userId: session.userId,
+        sessionId: session.id,
+        replacementToken: null,
+        sessionExpiresAt: new Date(
+            Math.min(
+                session.expiresAt.getTime(),
+                absoluteExpiresAt
+            )
+        ),
+        sessionAbsoluteExpiresAt: new Date(
+            absoluteExpiresAt
+        )
+    };
 }
 
 async function authenticateSession(token) {
@@ -135,13 +281,18 @@ async function authenticateSession(token) {
         userId: true,
         expiresAt: true,
         revokedAt: true,
-        createAt: true
+        createAt: true,
+        lastRotatedAt: true
     };
     
     let session = await prisma.session.findUnique({
         where: { tokenHash },
         select
     });
+    
+    if (!session) {
+        return authenticateGraceToken(tokenHash);
+    }
     
     const now = Date.now();
     
@@ -189,6 +340,7 @@ async function authenticateSession(token) {
         const result = await prisma.session.updateMany({
             where: {
                 id: session.id,
+                tokenHash,
                 revokedAt: null,
                 expiresAt: {
                     equals: session.expiresAt,
@@ -207,6 +359,9 @@ async function authenticateSession(token) {
                 where: { tokenHash },
                 select
             });
+            if (!session) {
+                return authenticateGraceToken(tokenHash);
+            }
         }
     }
     
@@ -224,14 +379,42 @@ async function authenticateSession(token) {
         );
     }
     
+    const shouldRotate =
+        checkedAt - session.lastRotatedAt.getTime() >=
+        sessionConfig.rotationIntervalMs;
+    
+    let replacementToken = null;
+    let replacementTokenHash = null;
+    
+    if (shouldRotate) {
+        replacementToken = createSessionToken();
+        replacementTokenHash = hashSessionToken(
+            replacementToken
+        );
+        
+        const rotationSaved = await saveSessionTokenRotation({
+            session,
+            currentTokenHash: tokenHash,
+            replacementTokenHash
+        });
+        
+        if (!rotationSaved) {
+            return authenticateGraceToken(tokenHash);
+        }
+    }
+    
     return {
         userId: session.userId,
         sessionId: session.id,
+        replacementToken,
         sessionExpiresAt: new Date(
             Math.min(
                 session.expiresAt.getTime(),
                 absoluteExpiresAt
             )
+        ),
+        sessionAbsoluteExpiresAt: new Date(
+            absoluteExpiresAt
         )
     };
 }

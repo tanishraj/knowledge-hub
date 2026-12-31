@@ -1,12 +1,14 @@
 model Session {
-  id        String    @id @default(uuid())
-  userId    Int
-  tokenHash String    @unique
-  expiresAt DateTime
-  revokedAt DateTime?
-  createAt  DateTime  @default(now())
+  id            String    @id @default(uuid())
+  userId        Int
+  tokenHash     String    @unique
+  expiresAt     DateTime
+  revokedAt     DateTime?
+  createAt      DateTime  @default(now())
+  lastRotatedAt DateTime  @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokens SessionToken[]
 
   @@index([userId])
   @@index([expiresAt])

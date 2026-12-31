@@ -1,0 +1,10 @@
+model SessionToken {
+  tokenHash      String    @id
+  sessionId      String
+  createdAt      DateTime  @default(now())
+  graceExpiresAt DateTime?
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+}

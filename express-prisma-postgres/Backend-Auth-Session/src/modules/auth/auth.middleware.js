@@ -6,20 +6,23 @@ async function requireAuth(req, res, next){
     
     const token = req.cookies?.[sessionConfig.cookieName];
     
-    const {userId, sessionId, sessionExpiresAt} = await authService.authenticateSession(token);
+    const {userId, sessionId, replacementToken, sessionAbsoluteExpiresAt} = await authService.authenticateSession(token);
     
     req.auth = {
         userId,
         sessionId
     };
     
-    res.cookie(sessionConfig.cookieName, token, {
-        ...sessionCookieOptions,
-        maxAge: Math.max(
-            0,
-            sessionExpiresAt.getTime() - Date.now()
-        )
-    });
+    if (replacementToken) {
+        res.cookie(
+            sessionConfig.cookieName,
+            replacementToken,
+            {
+                ...sessionCookieOptions,
+                expires: sessionAbsoluteExpiresAt
+            }
+        );
+    }
     
     return next();
 }
