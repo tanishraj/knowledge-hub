@@ -1,39 +1,42 @@
 import multer from "multer";
-import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { fileTypeFromBuffer } from "file-type";
+import { IMAGE_EXTENSIONS, MAX_AVATAR_BYTES } from "../config/upload.js";
+import { AppError } from "../lib/errors.js";
 
 export const uploadDirectory = fileURLToPath(
   new URL("../../uploads/", import.meta.url),
 );
 
-const extensions = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-  "image/avif": ".avif",
-};
-
-const storage = multer.diskStorage({
-  destination: uploadDirectory,
-
-  filename(req, file, callback) {
-    const extension = extensions[file.mimetype];
-
-    if (!extension) {
-      const error = new Error("Unsupported image type.");
-      error.status = 400;
-      return callback(error);
-    }
-
-    callback(null, `${randomUUID()}${extension}`);
-  },
-});
-
 export const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
+  fileFilter(req, file, callback) {
+    if (!IMAGE_EXTENSIONS.has(file.mimetype)) {
+      return callback(new AppError("Unsupported image type.", 400, "INVALID_AVATAR"));
+    }
+    callback(null, true);
+  },
   limits: {
-    fileSize: 5 * 1024 * 1024,
+    fileSize: MAX_AVATAR_BYTES,
     files: 1,
     fields: 2,
+    fieldSize: 16 * 1024,
+    parts: 3,
   },
 });
+
+export async function validateAvatar(req, res, next) {
+  if (req.file) {
+    let type;
+    try {
+      type = await fileTypeFromBuffer(req.file.buffer);
+    } catch {
+      throw new AppError("Invalid image contents.", 400, "INVALID_AVATAR");
+    }
+    if (!type || type.mime !== req.file.mimetype || !IMAGE_EXTENSIONS.has(type.mime)) {
+      throw new AppError("Image contents must match its declared type.", 400, "INVALID_AVATAR");
+    }
+    req.file.extension = IMAGE_EXTENSIONS.get(type.mime);
+  }
+  next();
+}

@@ -4,9 +4,17 @@ import BlockedUsers from "./missing-cors-header/_components/blocked-users";
 import JsonPlaceholderUsers from "./jsonplaceholder/_components/jsonplaceholder-users";
 
 const origins = [
-  ["http://localhost:3000", "Same origin", "Protocol, hostname, and port all match."],
+  [
+    "http://localhost:3000",
+    "Same origin",
+    "Protocol, hostname, and port all match.",
+  ],
   ["https://localhost:3000", "Different origin", "The protocol changed."],
-  ["http://127.0.0.1:3000", "Different origin", "The hostname changed, even though it can reach the same computer."],
+  [
+    "http://127.0.0.1:3000",
+    "Different origin",
+    "The hostname changed, even though it can reach the same computer.",
+  ],
   ["http://localhost:4000", "Different origin", "The port changed."],
 ];
 
@@ -16,14 +24,14 @@ export default function CORSExample() {
       <header className="space-y-2">
         <h1 className="text-2xl font-bold">CORS examples</h1>
         <p>
-          Cross-Origin Resource Sharing (CORS) lets an API tell the browser which
-          other origins may read its responses. For example, a frontend on
+          Cross-Origin Resource Sharing (CORS) lets an API tell the browser
+          which other origins may read its responses. For example, a frontend on
           localhost:3000 may call an API on another hostname or port.
         </p>
         <p>
-          CORS permission comes from the API&apos;s response headers. The browser
-          enforces it; adding an allow-origin header to frontend fetch options
-          does not grant permission.
+          CORS permission comes from the API&apos;s response headers. The
+          browser enforces it; adding an allow-origin header to frontend fetch
+          options does not grant permission.
         </p>
       </header>
 
@@ -74,7 +82,9 @@ export default function CORSExample() {
           </Link>
         </section>
         <section className="min-w-0 space-y-3 rounded border border-gray-300 p-4">
-          <h2 className="text-xl font-bold">Allowed: matching frontend origin</h2>
+          <h2 className="text-xl font-bold">
+            Allowed: matching frontend origin
+          </h2>
           <p>
             A separate local API explicitly allows http://localhost:3000. Its
             matching response header lets the browser read the users.
@@ -94,11 +104,16 @@ export default function CORSExample() {
       <section className="space-y-2">
         <h2 className="text-xl font-bold">What happens in the browser?</h2>
         <ol className="list-decimal space-y-2 pl-6">
-          <li>The browser sends the frontend&apos;s Origin with the cross-origin request.</li>
-          <li>The API can include Access-Control-Allow-Origin to grant permission.</li>
           <li>
-            If the value permits the caller, JavaScript can read the response.
-            A missing or mismatched value makes fetch reject.
+            The browser sends the frontend&apos;s Origin with the cross-origin
+            request.
+          </li>
+          <li>
+            The API can include Access-Control-Allow-Origin to grant permission.
+          </li>
+          <li>
+            If the value permits the caller, JavaScript can read the response. A
+            missing or mismatched value makes fetch reject.
           </li>
         </ol>
         <p>

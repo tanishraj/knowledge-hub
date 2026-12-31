@@ -1,10 +1,13 @@
 import { Router } from "express";
-import { createUser, listUsers } from "./user.controller.js";
-import { upload } from "../../middleware/upload.js";
+import { createUserController } from "./user.controller.js";
+import { upload, validateAvatar } from "../../middleware/upload.js";
 
-const userRouter = Router();
+export function createUserRouter(userService) {
+  const userRouter = Router();
+  const { createUser, listUsers } = createUserController(userService);
 
-userRouter.get("/users", listUsers);
-userRouter.post("/create-user", upload.single("avatar"), createUser);
+  userRouter.get("/users", listUsers);
+  userRouter.post("/create-user", upload.single("avatar"), validateAvatar, createUser);
 
-export { userRouter };
+  return userRouter;
+}
