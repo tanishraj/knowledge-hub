@@ -15,6 +15,7 @@ const sections: FeatureSection[] = [
       { label: "Cache-Control: cached and uncached responses", href: "/cache-control" },
       { label: "Access-Control-Allow-Origin: allowed and blocked API reads", href: "/access-control-allow-origin" },
       { label: "CORS: JSON POST requests and preflight", href: "/cors" },
+      { label: "CORS: JSONPlaceholder, missing header, and allowed origin", href: "/cors-examples" },
       { label: "Permissions-Policy: camera and microphone controls", href: "/permissions-policy" },
       { label: "Referrer-Policy: inspect the referrer sent to an API", href: "/referrer-policy" },
     ],

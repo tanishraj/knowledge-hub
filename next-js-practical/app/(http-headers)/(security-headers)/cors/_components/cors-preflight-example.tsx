@@ -1,5 +1,10 @@
-export default function CorsPreflightExample({ allowed }: { allowed: boolean }) {
-  const title = allowed ? "With CORS: preflight passes" : "Without CORS: preflight blocks";
+export default function CorsPreflightExample({
+  allowed,
+}: {
+  allowed: boolean;
+}) {
+  const title =
+    allowed ? "With CORS: preflight passes" : "Without CORS: preflight blocks";
   const endpoint = `/cors/cart/${allowed ? "allowed" : "blocked"}`;
   const document = `<!doctype html>
 <html lang="en">
@@ -53,11 +58,17 @@ export default function CorsPreflightExample({ allowed }: { allowed: boolean }) 
     <section className="min-w-0 space-y-3 rounded border border-gray-300 p-4">
       <h2 className="text-xl font-bold">{title}</h2>
       <pre className="overflow-x-auto text-sm">
-        <code>{allowed
-          ? "Access-Control-Allow-Origin: *\nAccess-Control-Allow-Methods: POST\nAccess-Control-Allow-Headers: Content-Type"
-          : "CORS response headers: (not set)"}</code>
+        <code>
+          {allowed ?
+            "Access-Control-Allow-Origin: *\nAccess-Control-Allow-Methods: POST\nAccess-Control-Allow-Headers: Content-Type"
+          : "CORS response headers: (not set)"}
+        </code>
       </pre>
-      <p>{allowed ? "Expected: OPTIONS → POST → readable response." : "Expected: OPTIONS → browser stops the POST."}</p>
+      <p>
+        {allowed ?
+          "Expected: OPTIONS → POST → readable response."
+        : "Expected: OPTIONS → browser stops the POST."}
+      </p>
       <iframe
         title={title}
         sandbox="allow-scripts"
