@@ -80,6 +80,7 @@ const sections: FeatureSection[] = [
   {
     title: "Rendering",
     links: [
+      { label: "Server and Client Components: simple counter", href: "/server-client-components" },
       { label: "Static export: what it does and how to set it up", href: "/static-export" },
       { label: "Client-side rendering (CSR)", href: "/csr" },
       { label: "Server-side rendering (SSR)", href: "/ssr" },
